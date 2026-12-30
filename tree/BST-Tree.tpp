@@ -1,3 +1,5 @@
+#pragma once
+
 #include "BST-Tree.h"
 
 #include <memory>

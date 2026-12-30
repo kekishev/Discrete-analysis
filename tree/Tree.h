@@ -8,8 +8,8 @@ template<typename K, typename V>
 class Tree {
     protected:
         class Node : public std::enable_shared_from_this<Node> {
-            private:
-                explicit Node(K key, V value) : key(std::move(key)), value(std::move(value)) {}
+            protected:
+                Node(K key, V value) : key(std::move(key)), value(std::move(value)) {}
 
                 bool is_self_or_ancestor(std::shared_ptr<Node> node_to_check, Node* impossible_node);
 

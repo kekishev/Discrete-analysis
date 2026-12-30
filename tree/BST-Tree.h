@@ -8,12 +8,13 @@ class BSTTree : public Tree<K,V> {
 
     using Node = typename Tree<K, V>::Node;
 
-    virtual std::optional<std::shared_ptr<Node>> find_node(K key) override;
-
+    protected:
+        virtual std::optional<std::shared_ptr<Node>> find_node(K key) override;
+        
     public:
         using Pair = typename Tree<K, V>::Pair;
-
-        explicit BSTTree(Pair pair) : Tree<K, V>(pair), maximum_number_of_children_per_node(2) {
+        
+        BSTTree(Pair pair) : Tree<K, V>(pair), maximum_number_of_children_per_node(2) {
             this->root->children.resize(2);
         }
 

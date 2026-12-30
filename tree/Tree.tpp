@@ -1,3 +1,7 @@
+#pragma once
+
+#include "Tree.h"
+
 #include <unordered_set>
 #include <algorithm>
 
@@ -111,8 +115,6 @@ void Tree<K, V>::remove_child_from_children(std::vector<std::shared_ptr<Node>>& 
 
 template<typename K, typename V>
 void Tree<K, V>::replace_child(std::vector<std::shared_ptr<Node>>& children, std::shared_ptr<Node> child_to_replace, std::shared_ptr<Node> new_child) {
-    std::size_t pos;
-
     for (std::size_t i = 0; i < children.size(); i++) {
         if (children[i]->key == child_to_replace->key) {
             children[i] = new_child;
